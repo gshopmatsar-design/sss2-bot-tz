@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Воронка бота · онлайн-тренинг 17 и 19.12 · v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f12;--card:#131a1f;--line:#1f2a31;--t:#2ee6c9;--txt:#e6eef0;--mut:#8aa0a8;--red:#ff6b6b;--yel:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Montserrat,sans-serif;font-size:15px;line-height:1.45}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 4px}h1 b{color:var(--t)}.sub{color:var(--mut);margin-bottom:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:9px 14px;border:1px solid var(--line);border-radius:30px;cursor:pointer;color:var(--mut);font-weight:600;font-size:13px;transition:.2s}
+.tab.on{background:var(--t);color:#062;border-color:var(--t)}
+.pane{display:none;animation:f .35s}.pane.on{display:block}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:.2s}
+.card:hover{border-color:#2a3a42}
+.card h3{margin:0;font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card .n{min-width:28px;height:28px;border-radius:50%;background:var(--t);color:#062;display:grid;place-items:center;font-size:13px;font-weight:800}
+.card .when{color:var(--t);font-weight:800;font-size:13px;min-width:70px}
+.card .what{color:var(--mut);font-weight:600;font-size:13px}
+.card .body{display:none;margin-top:12px;color:#c9d6da;font-size:14px;border-top:1px dashed var(--line);padding-top:10px}.card.open .body{display:block}
+.card.red{border-left:4px solid var(--red)}.card.yel{border-left:4px solid var(--yel)}.card.tq{border-left:4px solid var(--t)}
+.lbl{color:var(--t);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:10px 0 4px}
+.hl{background:#0f1a1e;border:1px solid #1d3036;border-radius:10px;padding:8px 12px;margin:5px 0;font-weight:600}
+ul{margin:4px 0 0;padding-left:18px}li{margin:3px 0}
+.note{color:var(--mut);font-size:13px;margin:8px 0 14px}
+.big{font-size:32px;font-weight:800;color:var(--t)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.mini small{color:var(--mut);display:block;margin-top:2px}
+.row{display:flex;gap:12px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.row label{min-width:230px;color:var(--mut);font-size:14px}
+input[type=range]{accent-color:var(--t);width:220px}
+.val{font-weight:800;color:var(--t);min-width:40px}
+.flow{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;position:relative}
+.step b{color:var(--t)}
+.arrow{color:var(--t);text-align:center;font-size:18px;line-height:1}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba .mini h4{margin:0 0 6px;font-size:14px}.ba .was h4{color:var(--red)}.ba .now h4{color:var(--t)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:6px 0}.chk input{accent-color:var(--t);width:18px;height:18px;margin-top:2px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#1b2a2e;color:var(--t)}
+.tag.y{color:var(--yel);background:#2a2614}
+@media(max-width:600px){.ba{grid-template-columns:1fr}.row label{min-width:100%}}
+</style></head><body><div class="wrap">
+
+<h1>Бот к онлайн-тренингу <b>«Стыд. Секс. Суть 2.0»</b></h1>
+<div class="sub">17 и 19 декабря, онлайн. Задача на 7 постов за 7 дней продаж (11 → 17.12). В каждой карточке суть поста: что даем и зачем. Тексты и заголовки пишешь сама, кроме постов 4 и 5, там заголовок уже выбран.</div>
+
+<div class="tabs">
+<div class="tab on" data-p="a">7 постов</div>
+<div class="tab" data-p="b">По датам</div>
+<div class="tab" data-p="c">120 мест</div>
+<div class="tab" data-p="d">Оплатил → метка</div>
+</div>
+
+<!-- ================= 7 ПОСТОВ ================= -->
+<div class="pane on" id="a">
+<div class="note">Время считаем от момента, когда человек написал кодовое слово. Каждый пост заканчивается кнопками оплаты двух тарифов. Кто оплатил, дальше дожим не получает. Пост без баннера, фото или скрина не выходит (регламент бота). Название тренинга: «Стыд. Секс. Суть 2.0» онлайн.</div>
+
+<div class="card tq"><h3><span class="n">1</span><span class="when">сразу</span><span class="what">оффер + оплата, PDF в плюс</span></h3>
+<div class="body">
+<div class="lbl">Суть</div>Человек написал кодовое слово, первым делом получает приглашение на тренинг и может сразу купить. PDF мы нигде не обещали, поэтому он идет после оффера как приятный плюс, без «лови обещанное».
+<div class="lbl">Что внутри</div>
+<ul><li>Оффер с первого экрана лендинга: «Как перестать откладывать жизнь на потом и реализовать свой потенциал в 2027»</li>
+<li>17.12 в 19:00 и 19.12 в 14:00 по мск, онлайн; чем отличаются тарифы, одной строкой</li>
+<li>Всего 120 мест</li>
+<li>Кнопки «Участие · 490 ₽» и «С разборами · 990 ₽»</li>
+<li>После оффера: PDF «5 признаков, что стыд держит тебя в тени», подается как подарок от Алины, чтобы посмотреть на себя уже сейчас</li></ul>
+</div></div>
+
+<div class="card tq"><h3><span class="n">2</span><span class="when">+3 часа</span><span class="what">до и после: отзыв Айжаны</span></h3>
+<div class="body">
+<div class="lbl">Суть</div>Показать, что человек, который все уже «понимает головой», впервые отпустил в теле. Это и есть до и после.
+<div class="lbl">Что внутри</div>
+<ul><li>Скрин отзыва целиком, имя и аватар размыть (если Айжана не разрешит показывать). Подсветить: «три года работаю с психологом», «на маске "независимость"», «давно не испытывала такого тепла»</li>
+<li>Мостик: так было на тренинге 5 декабря; многие просили онлайн, 17 декабря повторяем для тех, кто не смог приехать</li>
+<li>Финал: на тренинге разберем, где это держится у тебя</li></ul>
+<div class="lbl">Осторожно</div>Айжана хвалит очный формат. Не писать, что онлайн даст то же самое, только «повторяем онлайн».
+</div></div>
+
+<div class="card tq"><h3><span class="n">3</span><span class="when">+1 день</span><span class="what">что нового в программе</span></h3>
+<div class="body">
+<div class="lbl">Суть</div>Раскрыть, почему это 2.0: что добавили и доработали, чтобы пришли и те, кто был 5.12, и новые. Начать с боли человека (откладывает себя и жизнь на потом), а не с «мы добавили».
+<div class="lbl">Что взять из концепта</div>
+<ul><li>Архетип и тень: что прячешь с детства и почему в этом твоя сила</li>
+<li>Стратегия женской реализации на 2027: двигаться из своей природы, не пытаться стать кем-то другим</li>
+<li>Второй день целиком под живые разборы</li>
+<li>Закрытый канал: подкасты Алины до старта, тест-диагностика «Где в теле живет твой стыд»</li></ul>
+</div></div>
+
+<div class="card yel"><h3><span class="n">4</span><span class="when">+2 дня</span><span class="what">возражение «дорого»</span></h3>
+<div class="body">
+<div class="lbl">Заголовок</div>
+<div class="hl">Мне стыдно просить больше денег</div>
+<div class="lbl">Суть</div>Человек узнает себя в трех ситуациях и понимает: «дорого» здесь про то, что стыдно просить и тратить на себя. В финале зовем на тренинг.
+<div class="lbl">Раскрыть</div>
+<ul><li><b>У мужчины:</b> стыдно попросить денег на себя, проще промолчать или купить тайком. Участница тренинга так и написала: «Мне стыдно просить деньги у мужа» (можно анонимной цитатой)</li>
+<li><b>В своем деле:</b> стыдно назвать цену больше, страшно, что откажут или осудят</li>
+<li><b>На работе:</b> стыдно попросить лучших условий, прибавку, повышение; ждешь, что заметят сами</li>
+<li>Везде одна и та же зажатость: стыдно хотеть и занимать место. Из программы: что должна разрешить себе женщина, чтобы поставить себя на первое место</li>
+<li>Финал: 490 ₽ на себя, и проверь, что почувствуешь, когда нажмешь кнопку</li></ul>
+<div class="lbl">Нельзя</div>Обещать рост дохода и учить зарабатывать. Алина говорит про стыд и тело, не как эксперт по деньгам.
+</div></div>
+
+<div class="card yel"><h3><span class="n">5</span><span class="when">+3 дня</span><span class="what">возражение «нет времени»</span></h3>
+<div class="body">
+<div class="lbl">Заголовок, выбери один</div>
+<div class="hl">«Я столько выдерживаю, что уже не могу»</div>
+<div class="hl">Себя в последнюю очередь: почему у сильных женщин никогда нет времени</div>
+<div class="hl">Функция «я сама» и куда утекает твоя энергия</div>
+<div class="lbl">Суть</div>Через боль «тащу все на себе, себя в последнюю очередь». Показать, что нехватка времени и есть симптом.
+<div class="lbl">Раскрыть</div>
+<ul><li>Слова клиенток Алины: «я столько выдерживаю»; участниц тренинга: «убрать функцию "я сама"»</li>
+<li>Отдых как награда, которую надо заслужить; тело держит напряжение, даже когда сидишь</li>
+<li>Из программы: реализация в балансе, как совмещать роли мамы, жены и женщины в деле</li>
+<li>Формат снимает возражение: 2 часа в четверг вечером, есть запись (48 часов или 30 дней)</li></ul>
+</div></div>
+
+<div class="card yel"><h3><span class="n">6</span><span class="when">+4 дня</span><span class="what">возражения «не про меня» и «онлайн не работает»</span></h3>
+<div class="body">
+<div class="lbl">Суть</div>Снять «я и так все понимаю», «это не про меня», «стыдно идти на тренинг про стыд», «с телом через экран не работает». Здесь впервые подробно Алина как эксперт.
+<div class="lbl">Раскрыть</div>
+<ul><li>Айсберг: головой понимаем малую часть, остальное держится в теле (сторис-айсберг уже был, Ира оформляла)</li>
+<li>Как пройдет телесная практика онлайн: что делаешь, нужна ли камера, можно ли молчать</li>
+<li>Потом Алина: 20+ лет работы с телом, 5 000+ часов практики, 1 000+ женщин через метод</li></ul>
+</div></div>
+
+<div class="card red"><h3><span class="n">7</span><span class="when">+5 дней</span><span class="what">разборы и места</span></h3>
+<div class="body">
+<div class="lbl">Суть</div>Продать второй день: как идут разборы и с какими историями приходят. Сколько мест осталось.
+<div class="lbl">Раскрыть</div>
+<ul><li>Героиней разбора может стать она: от «не понимаю, кто я и чего хочу» до «уже в деле и уперлась в потолок»</li>
+<li>Правда о том, что тормозит рост и куда утекает энергия; ключевые действия на 2027 в реализации, состоянии и проявленности</li>
+<li>Что еще в тарифе 990: записи на 30 дней, протокол изменений на 2027, карта 7 телесных зажимов</li>
+<li>Личный разбор не обещаем каждой: «возможность получить разбор», как на лендинге</li>
+<li>Тем, кто купил 490: этот пост с кнопкой «добавить второй день»</li></ul>
+</div></div>
+</div>
+
+<!-- ================= ПО ДАТАМ ================= -->
+<div class="pane" id="b">
+<div class="note">Эти сообщения уходят по календарю всем, кто в боте и не оплатил, поверх цепочки. Цена не растет, дедлайн держат места и дата.</div>
+<div class="flow">
+<div class="step"><b>11.12, чт</b> · открыли продажи, старт цепочки для всех, кто уже в боте и в базе</div>
+<div class="arrow">↓</div>
+<div class="step"><b>каждый день</b> · число оставшихся мест в постах обновляется (цифра от Иры из GetCourse)</div>
+<div class="arrow">↓</div>
+<div class="step"><b>16.12, вечер</b> · «Завтра в 19:00» + сколько мест осталось</div>
+<div class="arrow">↓</div>
+<div class="step"><b>17.12, 12:00</b> · «Сегодня в 19:00» + кнопки</div>
+<div class="arrow">↓</div>
+<div class="step"><b>17.12, 18:00</b> · «Через час начинаем», последний вход на день 1</div>
+<div class="arrow">↓</div>
+<div class="step"><b>18.12</b> · тем, кто купил 490: «завтра разборы», кнопка «добавить второй день»</div>
+<div class="arrow">↓</div>
+<div class="step"><b>19.12, утро</b> · последний вход на разборы</div>
+</div>
+<div class="card"><h3>Кто зашел поздно</h3><div class="body">Пришел 15.12, а пост 6 выпадает на 19.12? После 17.12 в 19:00 цепочка останавливается, остаются только сообщения по датам. Условие ставит Женя в Selbot.</div></div>
+<div class="card"><h3>Кто оплатил</h3><div class="body">Своя короткая цепочка: спасибо и что дальше → ссылка в закрытый канал → напоминания 16 и 17.12 → для 490 предложение добавить второй день 18.12.</div></div>
+</div>
+
+<!-- ================= МЕСТА ================= -->
+<div class="pane" id="c">
+<div class="grid">
+<div class="mini"><div class="big">120</div><small>мест всего, на оба тарифа вместе</small></div>
+<div class="mini"><div class="big">0</div><small>отдельных лимитов на тариф: 490 и 990 продаются из общих мест</small></div>
+</div>
+<div class="card tq open"><h3>Как работает</h3><div class="body">
+<ul><li>Цена не растет до конца продаж. Срочность держат только места и дата.</li>
+<li>Цифра всегда настоящая: «осталось N мест» берем из заказов GetCourse, не придумываем.</li>
+<li>Счетчик в постах 1 и 7 и в сообщениях по датам.</li>
+<li>Места кончились → кнопка меняется на «лист ожидания». Этим людям лично пишет отдел продаж. Дополнительных мест не открываем.</li></ul>
+</div></div>
+</div>
+
+<!-- ================= ОПЛАТИЛ → МЕТКА ================= -->
+<div class="pane" id="d">
+<div class="note">Задача Ире и Жене. Цель: бот знает, кто оплатил, и не дожимает его.</div>
+<div class="flow">
+<div class="step"><b>1. Ссылка из бота</b> на оплату в GetCourse несет id человека в боте (в метке ссылки)</div>
+<div class="arrow">↓</div>
+<div class="step"><b>2. Оплата прошла</b> → GetCourse отправляет сигнал в Selbot с этим id и тарифом</div>
+<div class="arrow">↓</div>
+<div class="step"><b>3. Selbot ставит метку</b> «оплатил 490» или «оплатил 990» → дожим выключен, включена цепочка участницы</div>
+<div class="arrow">↓</div>
+<div class="step"><b>4. Запасной путь:</b> после оплаты страница «Спасибо» с кнопкой «Вернуться в бот», она тоже ставит метку</div>
+<div class="arrow">↓</div>
+<div class="step"><b>5. Сверка раз в день:</b> Ира сравнивает заказы GetCourse с метками, дописывает пропущенных и дает число оставшихся мест</div>
+</div>
+<div class="card yel"><h3>Почему не только «вернуться в бот»</h3><div class="body">Многие закрывают вкладку после оплаты и в бот не возвращаются. Тогда метки нет, и человеку, который уже заплатил, летит дожим. Поэтому главный путь сигналом от GetCourse, кнопка запасная.</div></div>
+<div class="card yel"><h3>Лимит 120 в GetCourse</h3><div class="body">Лимит общий на два тарифа. Ира проверяет, можно ли ограничить продажи в GetCourse; если нет, считает заказы обоих тарифов и при 120 закрывает ссылки руками.</div></div>
+</div>
+
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(e=>e.classList.remove('on'));t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on')});
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+</script>
+</body></html>
